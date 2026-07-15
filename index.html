@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitalitics 2026 — Core Informatics Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">V26</span>
+      <div class="brand-text">
+        <span class="brand-title">VITALITICS</span>
+        <span class="brand-subtitle">Core Informatics Engine</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <span class="nav-group-label">Clinical</span>
+      <a class="nav-item is-active" href="#">
+        <span class="nav-icon" data-icon="grid"></span>
+        Telemetry Dashboard
+      </a>
+      <a class="nav-item" href="#">
+        <span class="nav-icon" data-icon="table"></span>
+        Clinical Records
+      </a>
+      <a class="nav-item" href="#">
+        <span class="nav-icon" data-icon="pulse"></span>
+        Real-Time Telemetry
+      </a>
+
+      <span class="nav-group-label">System</span>
+      <a class="nav-item" href="#">
+        <span class="nav-icon" data-icon="cpu"></span>
+        Predictive Engine
+      </a>
+      <a class="nav-item" href="#">
+        <span class="nav-icon" data-icon="shield"></span>
+        Audit &amp; Compliance
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="engineer-card">
+        <span class="engineer-role">Lead Software &amp; Informatics Engineer</span>
+        <span class="engineer-name">Sky</span>
+      </div>
+      <div class="system-status">
+        <span class="status-dot" id="systemStatusDot"></span>
+        <span id="systemStatusLabel">SYSTEM NOMINAL</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>Patient Vitals Overview</h1>
+        <span class="topbar-meta">Ward: ICU-2 · Session ID: <span class="mono">VTL-2026-0714</span></span>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-block">
+          <span class="clock-label">System Time</span>
+          <span class="clock-value mono" id="systemClock">--:--:--</span>
+        </div>
+        <button class="btn-sync" id="syncButton">
+          <span class="btn-sync-icon"></span>
+          <span class="btn-sync-label">Execute Data Sync</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="vitals-grid">
+      <article class="vital-card" data-metric="heartRate">
+        <div class="vital-card-head">
+          <span class="vital-label">Heart Rate</span>
+          <span class="vital-unit">BPM</span>
+        </div>
+        <div class="vital-value-row">
+          <span class="vital-value mono" id="vitalHeartRate">78</span>
+          <span class="vital-trend" id="vitalHeartRateTrend" data-state="stable">STABLE</span>
+        </div>
+        <div class="vital-range">Normal range: 60–100 BPM</div>
+      </article>
+
+      <article class="vital-card" data-metric="spo2">
+        <div class="vital-card-head">
+          <span class="vital-label">SpO₂ Saturation</span>
+          <span class="vital-unit">%</span>
+        </div>
+        <div class="vital-value-row">
+          <span class="vital-value mono" id="vitalSpo2">98</span>
+          <span class="vital-trend" id="vitalSpo2Trend" data-state="stable">STABLE</span>
+        </div>
+        <div class="vital-range">Normal range: 95–100 %</div>
+      </article>
+
+      <article class="vital-card" data-metric="bloodPressure">
+        <div class="vital-card-head">
+          <span class="vital-label">Blood Pressure</span>
+          <span class="vital-unit">mmHg</span>
+        </div>
+        <div class="vital-value-row">
+          <span class="vital-value mono" id="vitalBP">118/76</span>
+          <span class="vital-trend" data-state="stable">STABLE</span>
+        </div>
+        <div class="vital-range">Normal range: 90/60–120/80</div>
+      </article>
+
+      <article class="vital-card" data-metric="temperature">
+        <div class="vital-card-head">
+          <span class="vital-label">Body Temperature</span>
+          <span class="vital-unit">°C</span>
+        </div>
+        <div class="vital-value-row">
+          <span class="vital-value mono" id="vitalTemp">36.7</span>
+          <span class="vital-trend" data-state="stable">STABLE</span>
+        </div>
+        <div class="vital-range">Normal range: 36.1–37.2 °C</div>
+      </article>
+    </section>
+
+    <section class="panel-grid">
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2>24-Hour Biometric Trend</h2>
+            <span class="panel-sub">Subject: <span class="mono">SUB-9021</span> · Heart rate, live telemetry interval</span>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch swatch-primary"></span>Heart Rate</span>
+            <span class="legend-item"><span class="legend-swatch swatch-threshold"></span>Normal Threshold</span>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="biometricChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel log-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Telemetry Log</h2>
+            <span class="panel-sub">Latest system events</span>
+          </div>
+        </div>
+        <ul class="telemetry-log" id="telemetryLog">
+          <li class="log-entry">
+            <span class="log-time mono">00:00:00</span>
+            <span class="log-text">Informatics session initialized.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Clinical Records Table</h2>
+          <span class="panel-sub">Active subjects in Ward ICU-2</span>
+        </div>
+        <span class="record-count" id="recordCount">3 records</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="record-table">
+          <thead>
+            <tr>
+              <th>Subject ID</th>
+              <th>Encrypted Name</th>
+              <th>Heart Rate</th>
+              <th>SpO₂</th>
+              <th>Diagnostic Status</th>
+              <th>Risk</th>
+              <th>Last Updated</th>
+            </tr>
+          </thead>
+          <tbody id="recordTableBody">
+            <tr data-subject-id="SUB-9020">
+              <td class="mono">SUB-9020</td>
+              <td>P-ANON-A40F</td>
+              <td class="mono">82 BPM</td>
+              <td class="mono">97 %</td>
+              <td>Normal Sinus Rhythm</td>
+              <td><span class="badge badge-low">LOW RISK</span></td>
+              <td class="mono">07:41:12</td>
+            </tr>
+            <tr data-subject-id="SUB-9022" id="rowSub9022">
+              <td class="mono">SUB-9022</td>
+              <td>P-ANON-C118</td>
+              <td class="mono" id="sub9022HR">—</td>
+              <td class="mono" id="sub9022Spo2">—</td>
+              <td id="sub9022Status">Evaluation Pending</td>
+              <td><span class="badge badge-pending" id="sub9022Badge">PENDING</span></td>
+              <td class="mono" id="sub9022Updated">—</td>
+            </tr>
+            <tr data-subject-id="SUB-9025">
+              <td class="mono">SUB-9025</td>
+              <td>P-ANON-D902</td>
+              <td class="mono">75 BPM</td>
+              <td class="mono">99 %</td>
+              <td>Normal Sinus Rhythm</td>
+              <td><span class="badge badge-low">LOW RISK</span></td>
+              <td class="mono">07:38:56</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
